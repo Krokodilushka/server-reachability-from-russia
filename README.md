@@ -43,4 +43,4 @@ Use the site's HTTPS hostname for that project's URL. The file server can also r
 
 ## Development
 
-Open the [Dev Container](docs/development.md), install dependencies with `bun install --frozen-lockfile`, and start the dashboard with `bun run dev`. Use `http://localhost:3000` for local passkey enrollment. Run `bun run check:ci` before publishing. See [the monitoring specification](docs/monitoring.md) for scheduling and alert details.
+Open the [Dev Container](docs/development.md), install dependencies with `bun install --frozen-lockfile`, and start the dashboard with `bun run dev`. Open `http://localhost:3000` for local access without a passkey. Run `bun run check:ci` before publishing. See [the monitoring specification](docs/monitoring.md) for scheduling and alert details.

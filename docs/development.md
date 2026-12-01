@@ -4,4 +4,6 @@ Open the project folder in VS Code and run **Dev Containers: Reopen in Container
 
 The container uses a non-root user and opens the project at `/workspace`. Codex saves its local state in `.data/codex`. The host authentication file and skills are mounted read-only. VS Code forwards the host SSH agent when it is running. [VS Code SSH agent forwarding](https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials#_using-ssh-keys)
 
-Port `3000` is available for the dashboard when it is started manually. Terminal Keeper prepares a manual `codex` command in the project directory.
+Run `bun run dev` and open the forwarded localhost URL from VS Code. The development server listens on loopback and grants local dashboard access without a passkey. Save settings from the same forwarded address and port as the dashboard. Use a production build with an explicit `APP_ORIGIN` to test WebAuthn enrollment and sign-in.
+
+Terminal Keeper prepares a manual `codex` command in the project directory.

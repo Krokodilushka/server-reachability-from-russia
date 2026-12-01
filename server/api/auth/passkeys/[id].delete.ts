@@ -1,7 +1,7 @@
-import { removePasskey, requireAdmin } from '../../../auth/admin.ts'
+import { removePasskey, requirePasskeySession } from '../../../auth/admin.ts'
 
 export default defineEventHandler((event) => {
-  requireAdmin(event)
+  requirePasskeySession(event)
   const id = getRouterParam(event, 'id')
   if (!id) {
     throw createError({ statusCode: 400, statusMessage: 'Passkey ID required' })

@@ -1,6 +1,6 @@
-import { listPasskeys, requireAdmin } from '../../auth/admin.ts'
+import { listPasskeys, requirePasskeySession } from '../../auth/admin.ts'
 
 export default defineEventHandler((event) => {
-  requireAdmin(event)
+  requirePasskeySession(event)
   return listPasskeys()
 })

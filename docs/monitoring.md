@@ -10,7 +10,7 @@ Each project checks one public HTTP or HTTPS download URL with a domain name or 
 
 The file-serving container has two HTTP endpoints.
 
-- `GET /reach-check/file.bin` returns the 50,000-byte fixture.
+- `GET /reach-check/file.bin` returns the bundled [50,000-byte fixture](../file-server/file.bin).
 - `GET /reach-check/metadata.json` returns JSON with `sha256` and `sizeBytes` for the file served by that container.
 
 Operators can publish the HTTP port directly or use a reverse proxy of their choice. A separate Docker Compose example shows how Traefik routes `/reach-check/` on an existing hostname to the container's internal port. Geonode-backed checks use public ports 80 or 443. [Geonode policy](https://geonode.com/acceptable-use-policy) · [Traefik routes](https://doc.traefik.io/traefik/reference/routing-configuration/http/routing/rules-and-priority/)

@@ -1,13 +1,10 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 
-const sizeBytes = 50_000
-const blocks = Array.from({ length: Math.ceil(sizeBytes / 32) }, (_, index) =>
-  createHash('sha256').update('reach-check-file-v1:' + index).digest(),
-)
-const file = Buffer.concat(blocks).subarray(0, sizeBytes)
+const file = readFileSync(new URL('./file.bin', import.meta.url))
 const sha256 = createHash('sha256').update(file).digest('hex')
-const metadata = Buffer.from(JSON.stringify({ sha256, sizeBytes }))
+const metadata = Buffer.from(JSON.stringify({ sha256, sizeBytes: file.length }))
 const routes = new Map([
   ['/reach-check/file.bin', { type: 'application/octet-stream', body: file }],
   ['/reach-check/metadata.json', { type: 'application/json', body: metadata }],

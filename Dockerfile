@@ -26,7 +26,7 @@ CMD ["node", ".output/server/index.mjs"]
 FROM node:24.23.0-bookworm-slim AS file
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080
-COPY file-server/index.mjs ./index.mjs
+COPY --chmod=0644 file-server/index.mjs file-server/file.bin ./
 USER node
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s \

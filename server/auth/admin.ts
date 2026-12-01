@@ -9,7 +9,7 @@ import {
   verifyRegistrationResponse,
 } from '@simplewebauthn/server'
 import type { AuthPurposeType, AuthResponseType, SavedPasskeyType } from '../../shared/auth.ts'
-import { dashboardOrigin } from '../config.ts'
+import { dashboardOrigin, localDevelopmentAccess } from '../config.ts'
 import { db } from '../database/database.ts'
 import { authChallenges, passkeys, sessions } from '../database/schema.ts'
 
@@ -50,7 +50,7 @@ function adminSession(event: H3Event): string | null {
   return row ? id : null
 }
 
-export function requireAdmin(event: H3Event): string {
+export function requirePasskeySession(event: H3Event): string {
   const id = adminSession(event)
   if (!id) {
     throw createError({ statusCode: 401, statusMessage: 'Sign in with a passkey' })
@@ -58,9 +58,16 @@ export function requireAdmin(event: H3Event): string {
   return id
 }
 
+export function requireAdmin(event: H3Event): void {
+  if (!localDevelopmentAccess()) {
+    requirePasskeySession(event)
+  }
+}
+
 export function authStatus(event: H3Event) {
   const initialized = Boolean(db().select({ id: passkeys.id }).from(passkeys).limit(1).get())
-  return { initialized, authenticated: initialized && Boolean(adminSession(event)) }
+  const developmentAccess = localDevelopmentAccess()
+  return { initialized, developmentAccess, authenticated: developmentAccess || (initialized && Boolean(adminSession(event))) }
 }
 
 export function listPasskeys(): SavedPasskeyType[] {
@@ -72,7 +79,7 @@ export async function authOptions(event: H3Event, purpose: AuthPurposeType) {
   const origin = dashboardOrigin()
   const rpID = origin.hostname
   const known = listPasskeys()
-  const sessionId = purpose === 'add' ? requireAdmin(event) : null
+  const sessionId = purpose === 'add' ? requirePasskeySession(event) : null
   if (purpose === 'setup' && known.length) {
     throw createError({ statusCode: 409, statusMessage: 'Initial registration is closed' })
   }
@@ -112,7 +119,7 @@ export async function authOptions(event: H3Event, purpose: AuthPurposeType) {
 
 export async function verifyPasskey(event: H3Event, input: AuthResponseType) {
   const challengeId = storedToken(event, challengeCookie)
-  const sessionId = input.purpose === 'add' ? requireAdmin(event) : null
+  const sessionId = input.purpose === 'add' ? requirePasskeySession(event) : null
   if (!challengeId) {
     throw createError({ statusCode: 400, statusMessage: 'Start a new passkey request' })
   }

@@ -11,11 +11,12 @@ const navigation = [
 type SectionType = typeof navigation[number]['value']
 
 const request = useRequestFetch()
-const { data: auth, error: authError } = await useFetch('/api/auth/status')
+const { data: auth, error: authError, refresh: refreshAuth } = await useFetch('/api/auth/status')
 const { data: dashboard, error: dashboardError, refresh } = await useAsyncData('reach-dashboard', async () => {
   return { value: auth.value?.authenticated ? await request<DashboardType>('/api/dashboard') : null }
 })
 const data = computed(() => dashboard.value?.value ?? null)
+const visibleNavigation = computed(() => navigation.filter(item => !auth.value?.developmentAccess || item.value !== 'passkeys'))
 const section = ref<SectionType>('projects')
 const { authenticate } = usePasskeys()
 const { pending, feedback, failed, perform } = useOperation()
@@ -32,7 +33,8 @@ onUnmounted(() => clearInterval(timer))
 
 async function signIn() {
   await perform(async () => {
-    auth.value = await authenticate(auth.value?.initialized ? 'login' : 'setup')
+    await authenticate(auth.value?.initialized ? 'login' : 'setup')
+    await refreshAuth()
     section.value = 'projects'
     await refresh()
   })
@@ -41,7 +43,7 @@ async function signIn() {
 async function signOut() {
   await perform(async () => {
     await $fetch('/api/auth/logout', { method: 'POST' })
-    auth.value = { initialized: true, authenticated: false }
+    await refreshAuth()
     await refresh()
   })
 }
@@ -102,6 +104,7 @@ async function signOut() {
           <span class="font-semibold tracking-tight">Server Reachability</span>
         </div>
         <UButton
+          v-if="!auth.developmentAccess"
           color="neutral"
           variant="ghost"
           icon="i-lucide-log-out"
@@ -118,7 +121,7 @@ async function signOut() {
         class="flex flex-wrap gap-1 self-start lg:flex-col"
       >
         <UButton
-          v-for="item in navigation"
+          v-for="item in visibleNavigation"
           :key="item.value"
           :color="section === item.value ? 'primary' : 'neutral'"
           :variant="section === item.value ? 'soft' : 'ghost'"
