@@ -1,0 +1,35 @@
+{
+    "active": "default",
+    "activateOnStartup": true,
+    "keepExistingTerminals": false,
+    "noClear": false,
+    "sessions": {
+        "default": [
+            {
+                "name": "Codex",
+                "icon": "terminal",
+                "autoExecuteCommands": false,
+                "cwd": ".",
+                "commands": [
+                    "codex"
+                ]
+      },
+      [
+        {
+          "name": "Run dashboard",
+          "icon": "browser",
+          "autoExecuteCommands": false,
+          "cwd": ".",
+          "commands": ["bun run dev"]
+        },
+        {
+          "name": "Run checks",
+          "icon": "check",
+          "autoExecuteCommands": false,
+          "cwd": ".",
+          "commands": ["bun run check:ci"]
+        }
+      ]
+        ]
+    }
+}

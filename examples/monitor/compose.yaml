@@ -1,0 +1,17 @@
+services:
+  monitor:
+    image: ghcr.io/krokodilushka/server-reachability-from-russia-monitor:v0.1.0
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set the dashboard HTTPS origin}
+    ports:
+      - "127.0.0.1:${MONITOR_PORT:?Set the local dashboard port}:3000"
+    volumes:
+      - type: bind
+        source: ./.data/app
+        target: /data
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+    mem_limit: 512m
+    logging:
+      driver: local

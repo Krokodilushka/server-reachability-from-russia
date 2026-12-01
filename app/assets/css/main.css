@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  min-width: 20rem;
+}
+
+body {
+  min-height: 100vh;
+}
+
+@utility field-input {
+  @apply rounded-md border border-default bg-default px-3 py-2 text-sm text-highlighted outline-none focus:border-primary;
+}
+
+@utility field-label {
+  @apply flex flex-col gap-1.5 text-sm font-medium text-highlighted;
+}

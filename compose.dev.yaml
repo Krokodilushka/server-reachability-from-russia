@@ -1,0 +1,36 @@
+services:
+  dev:
+    build:
+      context: ./.devcontainer
+    init: true
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.data/codex
+        target: /home/node/.codex
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ~/.codex/auth.json
+        target: /home/node/.codex/auth.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ~/.codex/skills
+        target: /home/node/.agents/skills
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ~/.skills-manager/skills
+        target: ${HOME:?The host home directory is required}/.skills-manager/skills
+        read_only: true
+        bind:
+          create_host_path: false

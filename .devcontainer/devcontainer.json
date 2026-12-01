@@ -1,0 +1,17 @@
+{
+  "name": "Server Reachability Development",
+  "dockerComposeFile": "../compose.dev.yaml",
+  "service": "dev",
+  "runServices": ["dev"],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "node",
+  "updateRemoteUserUID": true,
+  "shutdownAction": "stopCompose",
+  "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/preflight.sh"],
+  "forwardPorts": [3000],
+  "customizations": {
+    "vscode": {
+      "extensions": ["nguyenngoclong.terminal-keeper"]
+    }
+  }
+}

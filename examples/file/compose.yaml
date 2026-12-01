@@ -1,0 +1,9 @@
+services:
+  file:
+    image: ghcr.io/krokodilushka/server-reachability-from-russia-file:v0.1.0
+    ports:
+      - "${FILE_PORT:?Set the public file-server port}:8080"
+    restart: unless-stopped
+    mem_limit: 128m
+    logging:
+      driver: local

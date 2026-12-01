@@ -1,0 +1,17 @@
+services:
+  file:
+    ports: !reset []
+    networks:
+      - traefik
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:?Set the existing Traefik network}
+      traefik.http.routers.reach-check-file.rule: "Host(`${FILE_HOST:?Set the site hostname}`) && PathPrefix(`/reach-check/`)"
+      traefik.http.routers.reach-check-file.entrypoints: ${TRAEFIK_HTTPS_ENTRYPOINT:?Set the existing HTTPS entrypoint}
+      traefik.http.routers.reach-check-file.tls: "true"
+      traefik.http.services.reach-check-file.loadbalancer.server.port: "8080"
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:?Set the existing Traefik network}
