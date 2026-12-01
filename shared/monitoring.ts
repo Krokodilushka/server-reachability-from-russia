@@ -58,18 +58,16 @@ export function summarizeAvailability(results: ProbeResultType[]): AvailabilityT
   }
 }
 
-export function telegramFailureMessage(target: string, results: ProbeResultType[]): string | null {
+export function telegramFailureMessage(projectName: string, results: ProbeResultType[]): string | null {
   const failures = results.filter(result => !result.success)
   if (failures.length === 0) {
     return null
   }
-  const url = new URL(target)
-  const port = url.port || (url.protocol === 'https:' ? '443' : '80')
   const availability = summarizeAvailability(results)
   const russian = availability.russianPassed + '/' + availability.russianTotal
   const foreign = availability.foreignPassed + '/' + availability.foreignTotal
   return [
-    url.hostname + ':' + port + ' недоступен',
+    projectName + ' недоступен',
     failures.map(result => result.locationName).join(', '),
     'Доступность ру ' + russian + ', другие: ' + foreign,
   ].join('\n')

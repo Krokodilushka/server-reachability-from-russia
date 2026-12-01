@@ -44,13 +44,13 @@ await test('counts bytes when a download ends after a successful HTTP header', a
   assert.equal(wrongHash.error, 'SHA-256 mismatch')
 })
 
-await test('pins Geonode to the selected ASN and reports successes by country', () => {
+await test('pins Geonode to the selected ASN and reports the project name and successes by country', () => {
   assert.equal(geonodeUsername('account', location), 'account-type-residential-country-ru-asn-8359-strict-on')
   const partial = { country: 'RU', locationName: 'МТС', success: false }
   const healthy = { country: 'DE', locationName: 'Germany', success: true }
-  assert.equal(telegramFailureMessage('https://example.com/file', [partial, healthy]),
-    'example.com:443 недоступен\nМТС\nДоступность ру 0/1, другие: 1/1')
-  assert.equal(telegramFailureMessage('https://example.com/file', [healthy]), null)
+  assert.equal(telegramFailureMessage('Фронт s1', [partial, healthy]),
+    'Фронт s1 недоступен\nМТС\nДоступность ру 0/1, другие: 1/1')
+  assert.equal(telegramFailureMessage('Фронт s1', [healthy]), null)
 })
 
 await test('accepts public domains and IPs on permitted ports', () => {

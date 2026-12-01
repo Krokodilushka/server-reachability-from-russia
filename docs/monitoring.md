@@ -21,10 +21,10 @@ The administrator can enter a SHA-256 digest in the project form. The **Get SHA-
 
 ## Telegram
 
-After all selected proxies have finished a project's check run, any failed request triggers one message for each of the project's Telegram recipients. The first line shows the target's hostname or IP address and its port. The second line lists every failed location. The counts show successful requests out of the selected locations in each group.
+After all selected proxies have finished a project's check run, any failed request triggers one message for each of the project's Telegram recipients. The first line shows the project name from the dashboard. The second line lists every failed location. The counts show successful requests out of the selected locations in each group.
 
 ```text
-203.0.113.10:80 недоступен
+Frontend s1 недоступен
 МТС, Билайн, Интерсвязь
 Доступность ру 4/7, другие: 3/3
 ```

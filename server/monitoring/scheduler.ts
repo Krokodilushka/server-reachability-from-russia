@@ -75,7 +75,7 @@ export class CheckScheduler {
         if (!recordCheck(project, startedAt, results)) {
           continue
         }
-        const message = telegramFailureMessage(project.url, results)
+        const message = telegramFailureMessage(project.name, results)
         if (message && credentials.telegramToken) {
           await Promise.all(selectedRecipients(project.id).map(recipient =>
             sendTelegram(credentials.telegramToken, recipient, message).catch(() => {
