@@ -1,6 +1,6 @@
 services:
   monitor:
-    image: ghcr.io/krokodilushka/server-reachability-from-russia-monitor:v0.1.0
+    image: ghcr.io/krokodilushka/server-reachability-from-russia-monitor:v0.1.0@sha256:56d5bcd90257fb7a93dfb9edb58403dc6f188bffb847d923f9b8d32c555e3f1f
     environment:
       APP_ORIGIN: ${APP_ORIGIN:?Set the dashboard HTTPS origin}
     ports:

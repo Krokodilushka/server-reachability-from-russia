@@ -1,6 +1,6 @@
 services:
   file:
-    image: ghcr.io/krokodilushka/server-reachability-from-russia-file:v0.1.0
+    image: ghcr.io/krokodilushka/server-reachability-from-russia-file:v0.1.0@sha256:abf30e60cde6d886ed9ed57dc3531820f82eab4fc69d276621f63a90b6059d4c
     ports:
       - "${FILE_PORT:?Set the public file-server port}:8080"
     restart: unless-stopped
